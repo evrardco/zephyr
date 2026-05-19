@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_SERIES_K2XX
+
+endif # SOC_SERIES_K2XX

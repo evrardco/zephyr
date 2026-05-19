@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Kendryte K210 High Speed UART (UARTHS)
+compatible: "kendryte,k210-uarths"
+include: sifive,uart0.yaml

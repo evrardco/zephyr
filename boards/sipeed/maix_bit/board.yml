@@ -1,0 +1,6 @@
+boards:
+  - name: maix_bit
+    full_name: Sipeed MAiX Bit
+    vendor: sipeed
+    socs:
+      - name: k210

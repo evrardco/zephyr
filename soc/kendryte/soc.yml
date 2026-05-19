@@ -1,0 +1,6 @@
+family:
+  - name: kendryte
+    series:
+      - name: k2xx
+        socs:
+          - name: k210

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_SERIES_K2XX
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default 7800000
+
+config RISCV_SOC_INTERRUPT_INIT
+	default y
+
+config 2ND_LVL_ISR_TBL_OFFSET
+	default 12
+
+config 2ND_LVL_INTR_00_OFFSET
+	default 11
+
+config MAX_IRQ_PER_AGGREGATOR
+	default 65
+
+config NUM_IRQS
+	default 77
+
+config FPU
+	default y
+
+config RISCV_IMPRECISE_FPU_STATE_TRACKING
+	default y if FPU
+
+endif # SOC_SERIES_K2XX

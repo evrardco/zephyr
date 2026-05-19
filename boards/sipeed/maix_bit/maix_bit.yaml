@@ -1,0 +1,10 @@
+identifier: maix_bit
+name: Sipeed MAiX Bit
+type: mcu
+arch: riscv
+ram: 2048
+toolchain:
+  - zephyr
+supported:
+  - uart
+vendor: sipeed

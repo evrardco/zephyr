@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * Kendryte K210 SoC device tree include
+ * Adapted from Linux kernel k210.dtsi for Zephyr RTOS.
+ * Single-core (CPU0) configuration; PLIC uses sifive,plic-1.0.0
+ * compatible so Zephyr's intc_plic driver instantiates it.
+ */
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "kendryte,k210";
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <7800000>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			reg = <0>;
+			compatible = "kendryte,k210", "sifive,rocket0", "riscv";
+			riscv,isa-base = "rv64i";
+			riscv,isa-extensions = "i", "m", "a", "f", "d", "c", "zicsr", "zifencei";
+			mmu-type = "riscv,none";
+			clock-frequency = <390000000>;
+
+			cpu0_intc: interrupt-controller {
+				#interrupt-cells = <1>;
+				interrupt-controller;
+				compatible = "riscv,cpu-intc";
+			};
+		};
+	};
+
+	/* 4 MB general-purpose SRAM — used as code region (zephyr,flash) */
+	sram0: memory@80000000 {
+		compatible = "mmio-sram";
+		reg = <0x80000000 0x400000>;
+	};
+
+	/* 2 MB general-purpose SRAM — used as data/stack region (zephyr,sram) */
+	sram1: memory@80400000 {
+		compatible = "mmio-sram";
+		reg = <0x80400000 0x200000>;
+	};
+
+	/* Fixed clock standing in for the sysctl PLL output at reset default */
+	cpuclk: cpuclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <390000000>;
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "kendryte,k210-soc", "simple-bus";
+		ranges;
+		interrupt-parent = <&plic0>;
+
+		clint0: interrupt-controller@2000000 {
+			compatible = "riscv,clint0";
+			reg = <0x2000000 0xC000>;
+			interrupts-extended = <&cpu0_intc 3>;
+		};
+
+		mtimer: timer@200bff8 {
+			compatible = "riscv,machine-timer";
+			reg = <0x200bff8 0x8 0x2004000 0x8>;
+			reg-names = "mtime", "mtimecmp";
+			interrupts-extended = <&cpu0_intc 7>;
+		};
+
+		plic0: interrupt-controller@c000000 {
+			#interrupt-cells = <2>;
+			interrupt-controller;
+			compatible = "sifive,plic-1.0.0";
+			reg = <0xC000000 0x4000000>;
+			interrupts-extended = <&cpu0_intc 11>;
+			riscv,ndev = <65>;
+			riscv,max-priority = <7>;
+		};
+
+		uarths0: serial@38000000 {
+			compatible = "kendryte,k210-uarths", "sifive,uart0";
+			reg = <0x38000000 0x1000>;
+			interrupts = <33 1>;
+			clocks = <&cpuclk>;
+			status = "disabled";
+		};
+	};
+};

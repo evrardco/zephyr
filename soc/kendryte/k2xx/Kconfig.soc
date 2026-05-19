@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_SERIES_K2XX
+	bool
+	select SOC_FAMILY_KENDRYTE
+
+config SOC_SERIES
+	default "k2xx" if SOC_SERIES_K2XX
+
+config SOC_K210
+	bool
+	select SOC_SERIES_K2XX
+	select RISCV_HAS_PLIC
+
+config SOC
+	default "k210" if SOC_K210
